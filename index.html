@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Gastos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="assets/maneki-neko.svg" alt="Maneki Neko" onerror="this.style.display='none'">
+            </div>
+            <h1>Mis Gastos</h1>
+            <p>Abundancia, orden y <strong>tranquilidad</strong></p>
+            <div class="header-actions">
+                <button class="btn-secondary" onclick="toggleDarkMode()">🌙</button>
+                <button class="btn-secondary" onclick="exportToCSV()">📊 Exportar CSV</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>⚙️ Configuración</h2>
+            <div class="config-row">
+                <div class="config-group">
+                    <label>Moneda</label>
+                    <select id="currencySelect" onchange="changeCurrency()">
+                        <option value="CRC">₡ Colones (CRC)</option>
+                        <option value="USD">$ Dólares (USD)</option>
+                        <option value="EUR">€ Euros (EUR)</option>
+                        <option value="COP">$ Pesos Colombianos (COP)</option>
+                        <option value="MXN">$ Pesos Mexicanos (MXN)</option>
+                        <option value="ARS">$ Pesos Argentinos (ARS)</option>
+                    </select>
+                </div>
+                <div class="config-group">
+                    <label>Presupuesto Mensual</label>
+                    <input type="number" id="monthlyBudget" placeholder="Ej: 500000.00" step="0.01" onchange="saveBudget()">
+                </div>
+            </div>
+        </div>
+
+        <div id="budgetAlert" class="alert" style="display: none;"></div>
+        <div id="upcomingAlert" class="alert warning" style="display: none;"></div>
+
+        <div class="card">
+            <h2>Agregar gasto</h2>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <input type="text" id="description" placeholder="Descripción" required>
+                </div>
+                <div class="form-row">
+                    <input type="number" id="amount" placeholder="Monto (ej: 1500.50)" step="0.01" required>
+                    <select id="category" required>
+                        <option value="">Seleccionar categoría</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mes del gasto</label>
+                        <input type="month" id="expenseMonth" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de vencimiento (opcional)</label>
+                        <input type="date" id="dueDate">
+                    </div>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="isRecurring">
+                    <label for="isRecurring">Este es un gasto recurrente (se repite cada mes)</label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" id="submitBtn">Agregar</button>
+                    <button type="button" class="btn-secondary" onclick="cancelEdit()" id="cancelBtn" style="display: none;">Cancelar</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>📂 Gestionar Categorías</h2>
+            <div class="category-manager">
+                <div class="form-row">
+                    <input type="text" id="newCategory" placeholder="Nueva categoría">
+                    <button class="btn-primary" onclick="addCategory()">➕ Agregar</button>
+                </div>
+                <div id="categoriesList" class="categories-list"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Gastos del mes</h2>
+            <div class="month-selector">
+                <label>Seleccionar mes:</label>
+                <select id="monthSelect" onchange="filterByMonth()"></select>
+            </div>
+            
+            <div id="upcomingSection" class="upcoming-payments" style="display: none;">
+                <h3>🔔 Próximos pagos</h3>
+                <div id="upcomingList"></div>
+            </div>
+            
+            <div id="budgetSummary" class="budget-summary" style="display: none;">
+                <div class="budget-info">
+                    <div class="budget-item">
+                        <span class="budget-label">Presupuesto:</span>
+                        <span class="budget-value" id="budgetTotal">₡0</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-label">Gastado:</span>
+                        <span class="budget-value" id="budgetSpent">₡0</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-label">Disponible:</span>
+                        <span class="budget-value available" id="budgetAvailable">₡0</span>
+                    </div>
+                </div>
+                <div class="budget-bar">
+                    <div class="budget-bar-fill" id="budgetBarFill"></div>
+                </div>
+            </div>
+            
+            <div id="expensesList"></div>
+            <div class="total" id="totalAmount">Total: ₡0</div>
+            <button class="btn-clear" onclick="clearMonth()">🗑️ Limpiar mes</button>
+            <div style="clear: both;"></div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Distribución por Categoría</h2>
+            <div id="categoryChart" class="category-chart"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
